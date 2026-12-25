@@ -141,9 +141,9 @@ structure ThetaData (𝕜 : Type*) [Field 𝕜] (q cQ2 : 𝕜) where
   Tcomm : ∀ i j, i + 1 < j → T i * T j = T j * T i
   TinvL : ∀ i, T i * Tinv i = 1
   TinvR : ∀ i, Tinv i * T i = 1
-  R1 : ∀ i, 2 ≤ i → i ≤ level - 2 → dm * T i = T i * dm
+  R1 : ∀ i, 1 ≤ i → i ≤ level - 2 → dm * T i = T i * dm
   R2 : ∀ i, 1 ≤ i → dp * T i = T (i+1) * dp
-  R1s : ∀ i, 2 ≤ i → i ≤ level - 2 → dm * Tinv i = Tinv i * dm
+  R1s : ∀ i, 1 ≤ i → i ≤ level - 2 → dm * Tinv i = Tinv i * dm
   R2s : ∀ i, 1 ≤ i → dps * Tinv i = Tinv (i+1) * dps
   R3 : T 1 * dp * dp = dp * dp
   R3s : Tinv 1 * dps * dps = dps * dps

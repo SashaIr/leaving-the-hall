@@ -4,7 +4,7 @@ import Mathlib
 # The level-graded Dyck path algebra `A_{q,t}`
 
 This is a generators-and-relations presentation of the path algebra in
-Definition 3.1 and Definition 3.9 of the accompanying source.  Levels are part
+Definition 3.1 and Definition 3.4 of the accompanying source.  Levels are part
 of the generator data.  Thus `dp k : k ⟶ k+1`, `dm k : k+1 ⟶ k`, and `T k i`
 is the loop `T_i` at level `k`.  The idempotents `eps k` record the vertices.
 
@@ -102,7 +102,7 @@ inductive Rel (q t : 𝕜) : Pre 𝕜 → Pre 𝕜 → Prop
   | TinvL (k i) (hi : 1 ≤ i ∧ i < k) : Rel q t (T 𝕜 k i * Tinv 𝕜 k i) (eps 𝕜 k)
   | TinvR (k i) (hi : 1 ≤ i ∧ i < k) : Rel q t (Tinv 𝕜 k i * T 𝕜 k i) (eps 𝕜 k)
   -- A_q: R1--R6
-  | R1 (k i) (h : 2 ≤ i ∧ i ≤ k - 2) :
+  | R1 (k i) (h : 1 ≤ i ∧ i ≤ k - 2) :
       Rel q t (dm 𝕜 (k-1) * T 𝕜 k i) (T 𝕜 (k-1) i * dm 𝕜 (k-1))
   | R2 (k i) (h : 1 ≤ i ∧ i < k) :
       Rel q t (dp 𝕜 k * T 𝕜 k i) (T 𝕜 (k+1) (i+1) * dp 𝕜 k)
@@ -115,7 +115,7 @@ inductive Rel (q t : 𝕜) : Pre 𝕜 → Pre 𝕜 → Prop
   | R6 (k) : Rel q t (T 𝕜 (k+1) 1 * comm 𝕜 (k+1) * dp 𝕜 k)
       (q • (dp 𝕜 k * comm 𝕜 k))
   -- A_{q⁻¹}: starred R1--R6
-  | R1s (k i) (h : 2 ≤ i ∧ i ≤ k - 2) :
+  | R1s (k i) (h : 1 ≤ i ∧ i ≤ k - 2) :
       Rel q t (dm 𝕜 (k-1) * Tinv 𝕜 k i) (Tinv 𝕜 (k-1) i * dm 𝕜 (k-1))
   | R2s (k i) (h : 1 ≤ i ∧ i < k) :
       Rel q t (dps 𝕜 k * Tinv 𝕜 k i) (Tinv 𝕜 (k+1) (i+1) * dps 𝕜 k)
